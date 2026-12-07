@@ -65,14 +65,10 @@ git submodule update --init --recursive
 
 Note:
 * Since BitShares-Core test-7.0.0, we build all binaries on Ubuntu 20.04 LTS (Focal).
-* Before BitShares-Core test-7.0.0 and since BitShares-Core 6.0.0, we build Linux and macOS binaries on Ubuntu 18.04 LTS (Bionic), and for Windows builds we use Ubuntu 20.04 LTS (Focal).
-* The test-6.0.0, test-6.0.1 and test-6.0.2 Linux binaries were built with Ubuntu 16.04 LTS (Xenial), macOS binaries were built with Ubuntu 18.04 LTS (Bionic), Windows binaries were built with Ubuntu 20.04 LTS (Focal).
-* For earlier versions of BitShares-Core, for better binary compatibility we build Linux binaries on Ubuntu 16.04 LTS (Xenial), for Mac and Windows builds we use the newer Ubuntu 18.04 LTS (Bionic).
 
 ```
+vendor/gitian-builder/bin/make-base-vm --docker --suite noble
 vendor/gitian-builder/bin/make-base-vm --docker --suite focal
-vendor/gitian-builder/bin/make-base-vm --docker --suite bionic
-vendor/gitian-builder/bin/make-base-vm --docker --suite xenial
 ```
 
 #### Sanity-testing
@@ -170,34 +166,6 @@ Note: The source code of the `zlib-1.3` library has been removed from the offici
 Note: The source code of the `zlib-1.2.13` library has been removed from the official website (https://zlib.net). As a result, Windows binaries and macOS binaries of BitShares-Core built with the following branches can no longer be rebuilt or verified as-is.
 * [test-7.0.1](https://github.com/bitshares/bitshares-gitian/tree/test-7.0.1)
 * [test-7.0.0](https://github.com/bitshares/bitshares-gitian/tree/test-7.0.0)
-* [6.1.0](https://github.com/bitshares/bitshares-gitian/tree/6.1.0)
-* [test-6.1.2](https://github.com/bitshares/bitshares-gitian/tree/test-6.1.2)
-* [test-6.1.1](https://github.com/bitshares/bitshares-gitian/tree/test-6.1.1)
-* [test-6.1.0](https://github.com/bitshares/bitshares-gitian/tree/test-6.1.0)
-
-Note: Due to security issues, the source code of the `zlib-1.2.12` library has been removed from the official website (https://zlib.net). As a result, Windows binaries and macOS binaries of BitShares-Core built with the following branches can no longer be rebuilt or verified as-is.
-* [test-6.0.4](https://github.com/bitshares/bitshares-gitian/tree/test-6.0.4)
-* [6.0.2](https://github.com/bitshares/bitshares-gitian/tree/6.0.2)
-
-Note: Due to security issues, the source code of the `zlib-1.2.11` library has been removed from the official website (https://zlib.net). As a result, Windows binaries and macOS binaries of BitShares-Core built with the following branches can no longer be rebuilt or verified as-is.
-* [6.0.1](https://github.com/bitshares/bitshares-gitian/tree/6.0.1)
-* [test-6.0.3](https://github.com/bitshares/bitshares-gitian/tree/test-6.0.3)
-* [6.0.0](https://github.com/bitshares/bitshares-gitian/tree/6.0.0)
-* [test-6.0.2](https://github.com/bitshares/bitshares-gitian/tree/test-6.0.2)
-* [test-6.0.1](https://github.com/bitshares/bitshares-gitian/tree/test-6.0.1)
-* [test-6.0.0](https://github.com/bitshares/bitshares-gitian/tree/test-6.0.0)
-* [5.2.1](https://github.com/bitshares/bitshares-gitian/tree/5.2.1)
-* [test-5.2.1](https://github.com/bitshares/bitshares-gitian/tree/test-5.2.1)
-* [5.2.0](https://github.com/bitshares/bitshares-gitian/tree/5.2.0)
-* [test-5.2.0](https://github.com/bitshares/bitshares-gitian/tree/test-5.2.0)
-* [5.1.0](https://github.com/bitshares/bitshares-gitian/tree/5.1.0)
-* [5.0.0](https://github.com/bitshares/bitshares-gitian/tree/5.0.0)
-* [4.0.0](https://github.com/bitshares/bitshares-gitian/tree/4.0.0)
-
-Note: it is a bit tricky to reproduce the `3.3.1` and `3.3.2` binaries due to changes on minor version of operating systems. Please check [issue #34](https://github.com/bitshares/bitshares-gitian/issues/34) for more info.
-* [3.3.2](https://github.com/bitshares/bitshares-gitian/tree/3.3.2)
-* [3.3.1](https://github.com/bitshares/bitshares-gitian/tree/3.3.1)
-
 
 ## Further Reading
 
