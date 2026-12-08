@@ -3,7 +3,7 @@ name: bitshares-core-linux
 enable_cache: true
 distro: ubuntu
 suites:
-- focal
+- noble
 architectures:
 - amd64
 packages:
@@ -15,17 +15,25 @@ packages:
 - libtool
 - automake
 - doxygen
-- libboost1.71-all-dev
+- libboost-thread-dev
+- libboost-date-time-dev
+- libboost-system-dev
+- libboost-filesystem-dev
+- libboost-program-options-dev
+- libboost-chrono-dev
+- libboost-test-dev
+- libboost-context-dev
+- libboost-regex-dev
+- libboost-coroutine-dev
 - zlib1g-dev
-- openssl
+- libssl-dev
 - pkgconf
 remotes:
 - url: https://github.com/bitshares/bitshares-core.git
   dir: bitshares
 files:
 - supplement.tar.gz
-- curl-8.6.0.tar.xz
-- openssl-1.1.1w.tar.gz
+- curl-8.23.0.tar.xz
 script: |
   set -e -o pipefail
 
@@ -51,17 +59,6 @@ script: |
   mkdir lib
   LIBS="`pwd`/lib"
   
-  # Build openssl
-  OPENSSL="`echo openssl-*`"
-  tar xfz "$OPENSSL"
-  pushd "${OPENSSL%.tar.gz}"
-  ./Configure --prefix="$LIBS" --openssldir="$( openssl version -d | cut -d\" -f 2 )" \
-              no-shared zlib threads linux-x86_64
-  SOURCE_DATE_EPOCH=1 \
-    make $MAKEOPTS build_libs
-  make $MAKEOPTS install_sw DIRS="crypto ssl"
-  popd
-
   # Build curl
   CURL="`echo curl-*`"
   tar xf "$CURL"
@@ -70,8 +67,6 @@ script: |
     LIBS="-lz -ldl -lpthread" \
     ./configure --prefix="$LIBS" \
                 --disable-shared \
-                --disable-tftpf \
-                --disable-ldap \
                 --with-zlib \
                 --with-ssl \
                 --without-libpsl \
@@ -90,12 +85,6 @@ script: |
       libraries/fc/CMakeLists.txt
   # touch the file to get around an inline sed issue, see https://github.com/docker/machine/issues/4824
   touch libraries/fc/CMakeLists.txt
-  # Allow static openssl, see #1980
-  sed -i -e '/set..OLD_SUFF/ifind_package(OpenSSL REQUIRED)' \
-      -e 's=ssl crypto=${OPENSSL_LIBRARIES} ${BOOST_THREAD_LIBRARY} ${CMAKE_DL_LIBS}=' \
-      CMakeLists.txt
-  # touch the file to get around an inline sed issue, see https://github.com/docker/machine/issues/4824
-  touch CMakeLists.txt
 
   git tag -d tobuild || true # Remove tag added by gitian-builder
 
@@ -105,8 +94,6 @@ script: |
         -D CMAKE_C_COMPILER_LAUNCHER=ccache \
         -D CMAKE_CXX_COMPILER_LAUNCHER=ccache \
         -D CURL_STATICLIB=true \
-        -D OPENSSL_USE_STATIC_LIBS=true \
-        -D OPENSSL_ROOT_DIR="$LIBS" \
         -D CMAKE_FIND_ROOT_PATH="$LIBS" \
         ..
   make $MAKEOPTS witness_node cli_wallet
