@@ -64,7 +64,8 @@ git submodule update --init --recursive
 #### Create base VMs
 
 Note:
-* Since BitShares-Core test-7.0.0, we build all binaries on Ubuntu 20.04 LTS (Focal).
+* Since BitShares-Core test-7.1.0, we build Linux binaries on Ubuntu 24.04 LTS (Noble).
+* Before BitShares-Core test-7.1.0 and since BitShares-Core test-7.0.0, we build all binaries on Ubuntu 20.04 LTS (Focal).
 
 ```
 vendor/gitian-builder/bin/make-base-vm --docker --suite noble
@@ -154,6 +155,8 @@ Some branches may be identical and redundant.
 The master branch is kept clean for development.
 
 ### Existing branches
+
+* [test-7.1.0](https://github.com/bitshares/bitshares-gitian/tree/test-7.1.0)
 
 Note: The source code of the `zlib-1.3` library has been removed from the official website (https://zlib.net). As a result, Windows binaries and macOS binaries of BitShares-Core built with the following branches can no longer be rebuilt or verified as-is.
 * [7.0.2](https://github.com/bitshares/bitshares-gitian/tree/7.0.2)
