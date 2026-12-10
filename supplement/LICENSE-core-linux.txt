@@ -2,7 +2,7 @@ The BitShares core software comes with this license:
 
 =============================================================================
 
-Copyright (c) 2015-2021 Cryptonomex Inc. <contact@cryptonomex.com>, and
+Copyright (c) 2015-2026 Cryptonomex Inc. <contact@cryptonomex.com>, and
 contributors (see CONTRIBUTORS.txt)
 
 The MIT License
